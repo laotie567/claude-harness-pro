@@ -1,0 +1,32 @@
+type: object
+required: [status]
+properties:
+  status:
+    type: string
+    enum: [success, error, pending]
+  output:
+    type: object
+  errors:
+    type: array
+    items:
+      type: object
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+        file:
+          type: string
+        line:
+          type: integer
+  metadata:
+    type: object
+    properties:
+      task_id:
+        type: string
+      duration_ms:
+        type: integer
+      retries:
+        type: integer
+        minimum: 0
+        maximum: 5

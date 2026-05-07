@@ -1,0 +1,39 @@
+type: object
+required: [version, current]
+properties:
+  version:
+    type: string
+    enum: ["1.0"]
+  current:
+    type: object
+    required: [status]
+    properties:
+      task:
+        type: string
+      status:
+        type: string
+        enum: [pending, in_progress, completed, failed, blocked]
+      progress:
+        type: string
+        pattern: "^[0-9]+%$"
+      retries:
+        type: integer
+        minimum: 0
+        maximum: 5
+  dag:
+    type: array
+    items:
+      type: object
+      properties:
+        id:
+          type: string
+        depends:
+          type: array
+          items:
+            type: string
+        verify:
+          type: string
+  log:
+    type: array
+    items:
+      type: string

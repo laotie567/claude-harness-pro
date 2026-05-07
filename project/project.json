@@ -1,0 +1,19 @@
+{
+  "name": "",
+  "tech_stack": {
+    "language": "",
+    "framework": "",
+    "database": "",
+    "testing": ""
+  },
+  "commands": {
+    "test": "",
+    "build": "",
+    "lint": "",
+    "dev": ""
+  },
+  "constraints": {
+    "max_retries": 3,
+    "context_reset_threshold": 0.7
+  }
+}

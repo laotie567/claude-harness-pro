@@ -1,0 +1,24 @@
+# 工具调用Schema — 基于deepseek经验，设计更宽容的契约
+# 核心原则: the harness mediates between distributions
+# 不严格拒绝可修复的输入，而是repair where you can, extend semantics where you can't
+
+type: object
+required: [tool_name, input]
+properties:
+  tool_name:
+    type: string
+    description: 工具名称
+  input:
+    type: object
+    description: 工具输入参数
+  _repair_log:
+    type: array
+    items:
+      type: string
+    description: 自动应用的修复记录（由harness填充）
+
+# 契约设计原则:
+# 1. 可选字段允许null，repair层会将其移除而不是拒绝
+# 2. 数组字段接受string输入（尝试解析为JSON数组）
+# 3. 路径字段使用pathString类型（非普通string），防止markdown autolink泄漏
+# 4. relational invariants在repair层处理，返回透明告知消息

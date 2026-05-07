@@ -1,0 +1,4 @@
+.claude/state.md
+.claude/evidence/
+.claude/settings.local.json
+*.bak

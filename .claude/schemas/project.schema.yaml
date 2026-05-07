@@ -1,0 +1,37 @@
+type: object
+properties:
+  name:
+    type: string
+  tech_stack:
+    type: object
+    properties:
+      language:
+        type: string
+      framework:
+        type: string
+      database:
+        type: string
+      testing:
+        type: string
+  commands:
+    type: object
+    properties:
+      test:
+        type: string
+      build:
+        type: string
+      lint:
+        type: string
+      dev:
+        type: string
+  constraints:
+    type: object
+    properties:
+      max_retries:
+        type: integer
+        minimum: 1
+        maximum: 10
+      context_reset_threshold:
+        type: number
+        minimum: 0.1
+        maximum: 1.0
