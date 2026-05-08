@@ -388,3 +388,26 @@ echo 'error TS2345' | bash feedback-formatter.sh        → 正确提取 TS 错�
 - `bash -n` 语法检查 + 手动端到端验证对当前规模够用
 - 项目定位为个人配置包，非面向外部用户的可交付工具
 - 如果实际使用中出现回归，按痛点加测试才有价值（数据驱动，不是形式驱动）
+
+---
+
+## 第五轮修复（2026-05-08 恢复链路描述对齐）
+
+> 第五轮审计发现核心脚本稳定，无高风险故障。唯一实质性问题是"自动触发恢复"的文档措辞与实际模型驱动的行为不符。
+
+### 中：Recovery "自动触发"描述不准确
+
+**问题：** SKILL.md 场景2、场景5、自主运行循环、harness-core SKILL description 把测试失败后的恢复描述为"自动触发/自动重试/自动修复"，但实际执行路径是：post-tool-use.sh 打印失败摘要 → Claude（模型）读到输出 → 模型决定是否进入恢复。恢复动作由模型驱动，不是 hook 自动化。
+
+**分析：** 这是文档把"模型驱动行为"描述成了"hook 自动化行为"。Hook 负责检测和展示，模型负责决策和执行。不是代码缺陷。
+
+**修复：** 将所有"自动触发/自动重试/自动修复"改为准确描述——"模型读取失败输出后决定后续动作"，"验证由 hook 自动执行，Repair 和重试由模型驱动"。
+
+**文件：** `SKILL.md`、`.claude/skills/harness-core/SKILL.md`
+
+### 第五轮修改文件清单
+
+| # | 文件 | 操作 |
+|---|------|------|
+| 1 | `SKILL.md` | 场景2/场景5/自主运行循环：recovery 措辞对齐 |
+| 2 | `.claude/skills/harness-core/SKILL.md` | description："triggers recovery"→"provides recovery tools for model-driven failure handling" |

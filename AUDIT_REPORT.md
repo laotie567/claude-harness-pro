@@ -32,6 +32,10 @@
 | **第四轮契约审计** | | |
 | R11. project.schema.yaml 无 required 约束 | ✅ 已修复 | schema 保持宽松（有意设计），修正 SKILL.md "必须填写"→"建议填写" |
 | R12. 自动化回归测试缺失 | ⏭ 跳过 | 经评估：hook mock 成本高、bash -n + 手动验证够用、按需再补 |
+| **第五轮恢复链路审计** | | |
+| R13. Recovery "自动触发"描述不准确 | ✅ 已修复 | 文档改为准确描述模型驱动流程：hook 检测+展示，模型决策+执行 |
+| R14. 其余 3 份 schema 未进入运行时 | — 不修 | 有意设计：state/tool-call/task-output 为参考契约，非自动 gate |
+| R15. state.md Markdown 与 schema 无解析桥接 | — 不修 | 已知设计选择，加解析器属于过度工程化 |
 
 ---
 

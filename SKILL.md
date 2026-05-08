@@ -108,10 +108,12 @@ Claude 自动触发 **harness-plan**：
 Claude 自动执行每一步后，**PostToolUse Hook 自动运行**：
 - Lint → Build → Test（命令从 `project.json` 读取，无配置时自动检测框架）
 
-如果测试失败，自动触发 **harness-recovery**：
+如果测试失败，Claude 读取失败摘要后决定是否进入恢复流程（**harness-recovery**）：
 1. 去除情绪化语言，保留客观错误（`feedback-formatter.sh`）
-2. 自动重试修复（最多3次，`retry-wrapper.sh`）
+2. 重试修复（最多3次，`retry-wrapper.sh`）
 3. 3次都失败则标记为 FAILED，继续下一个任务
+
+> 注：恢复流程由模型驱动，不是 hook 自动化。Hook 负责检测失败并打印摘要，模型决定后续动作。
 
 ### 场景3：检查进度
 
@@ -145,7 +147,9 @@ Claude 执行三层评估：
 你: 自主模式：实现用户登录功能，完成后告诉我结果
 ```
 
-Claude 进入无人值守循环：Plan → 实现 → 自动验证 → Repair → 重试 → 下一步，直到完成。
+Claude 进入无人值守循环：Plan → 实现 → 验证 → 模型决定 Repair/重试 → 下一步，直到完成。
+
+> 注：验证由 hook 自动执行，但 Repair 和重试由模型驱动——Claude 读取失败输出后决定后续动作。
 
 ### 场景6：上下文满了
 
@@ -278,7 +282,7 @@ Plan → Generate → Tool Repair → Validate → Extend Semantics →
 → Recovery（重试/幂等）→ State Update → Context Monitor → 循环
 ```
 
-每个工具调用都经过 Tool Repair Layer，即使模型输出了"奇怪"的输入，harness 也能自动修复并继续。
+每个工具调用都经过 Tool Repair Layer（hook 层检测并打印修复建议），实际修复由模型驱动执行。
 
 ---
 

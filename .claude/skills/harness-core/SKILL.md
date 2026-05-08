@@ -1,6 +1,6 @@
 ---
 name: harness-core
-description: Core production harness. Triggered on every development session. Manages state.md, auto-tests after edits, blocks destructive commands, validates outputs against schema, monitors context usage, and triggers recovery on failures. For long-running autonomous agents.
+description: Core production harness. Triggered on every development session. Manages state.md, auto-tests after edits, blocks destructive commands, validates outputs against schema, monitors context usage, and provides recovery tools for model-driven failure handling. For long-running autonomous agents.
 ---
 
 # Harness Core — 核心引擎
